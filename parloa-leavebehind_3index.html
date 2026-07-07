@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude + SiftHub for Parloa — Presales at the Speed Your Deals Move</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FCFBFE;
+    --ink-2:#F7F5FB;
+    --panel:#F5F2FA;
+    --panel-2:#EFE8FA;
+    --paper:#14132B;
+    --paper-dim:#46425C;
+    --muted:#696487;
+    --teal:#6838B5;
+    --teal-dim:rgba(104,56,181,0.12);
+    --amber:#A8650A;
+    --amber-dim:rgba(168,101,10,0.12);
+    --rule:rgba(20,19,43,0.08);
+    --rule-strong:rgba(20,19,43,0.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--ink);color:var(--paper);
+    font-family:'IBM Plex Sans',sans-serif;line-height:1.6;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:980px;margin:0 auto;padding:0 32px;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  h1,h2,h3{font-family:'Newsreader',serif;font-weight:600;margin:0;color:var(--paper);}
+  p{color:var(--paper-dim);font-size:15.5px;margin:0;}
+  a{color:var(--teal);}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(252,251,254,0.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
+  .nav-inner{max-width:980px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;}
+  .nav-brand{font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.06em;color:var(--paper);}
+  .nav-brand b{color:var(--teal);}
+  .nav-links{display:flex;gap:22px;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.07em;}
+  .nav-links a{color:var(--muted);text-decoration:none;}
+  .nav-links a:hover{color:var(--paper);}
+  @media (max-width:700px){.nav-links{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{padding:76px 0 40px;border-bottom:1px solid var(--rule);}
+  .hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;display:block;}
+  .hero h1{font-size:46px;line-height:1.15;letter-spacing:-0.01em;max-width:760px;}
+  .hero h1 .strike{position:relative;color:var(--muted);}
+  .hero .lede{margin-top:20px;font-size:18px;color:var(--paper-dim);max-width:640px;}
+  .hero .to{margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);}
+
+  /* ===== CLOCK BANNER ===== */
+  .clock{background:var(--amber-dim);border:1px solid rgba(168,101,10,0.35);border-radius:10px;padding:18px 22px;margin:36px 0 0;display:flex;gap:16px;align-items:flex-start;}
+  .clock .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:7px;animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .clock b{color:var(--paper);}
+  .clock .label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);display:block;margin-bottom:4px;}
+  .clock p{font-size:14.5px;}
+
+  section{padding:56px 0;border-bottom:1px solid var(--rule);}
+  section:last-of-type{border-bottom:none;}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:14px;}
+  .sec-title{font-size:28px;max-width:640px;margin-bottom:8px;}
+  .sec-sub{font-size:15.5px;color:var(--muted);max-width:600px;margin-bottom:32px;}
+
+  /* ===== fair-to-claude cards ===== */
+  .fair-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fair-card{border:1px solid var(--rule);border-radius:10px;padding:22px;background:var(--panel);}
+  .fair-card.good{border-color:rgba(104,56,181,0.3);}
+  .fair-card .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--teal);}
+  .fair-card ul{margin:12px 0 0;padding:0 0 0 18px;color:var(--paper-dim);font-size:14.5px;}
+  .fair-card li{margin-bottom:8px;}
+
+  /* ===== reframe callout ===== */
+  .reframe{background:var(--panel);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:24px 26px;margin-top:8px;}
+  .reframe .label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--amber);display:block;margin-bottom:10px;}
+  .reframe p{font-size:15.5px;color:var(--paper);}
+  .fw-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .fw-chip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:5px 10px;border:1px solid var(--rule-strong);border-radius:5px;color:var(--muted);}
+
+  /* ===== TRANSCRIPT COMPARISON — signature element ===== */
+  .tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+  .tab{font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:9px 16px;border:1px solid var(--rule-strong);border-radius:20px;color:var(--muted);cursor:pointer;background:transparent;}
+  .tab.active{background:var(--teal);color:var(--ink);border-color:var(--teal);font-weight:600;}
+  .transcript-wrap{display:none;}
+  .transcript-wrap.active{display:block;}
+  .transcript-q{font-family:'Newsreader',serif;font-size:19px;color:var(--paper);margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--rule-strong);font-style:italic;}
+  .transcript-q .who{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);font-style:normal;display:block;margin-bottom:8px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .panel{border-radius:10px;overflow:hidden;border:1px solid var(--rule);}
+  .panel-head{padding:13px 18px;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;}
+  .panel.alone .panel-head{background:var(--panel-2);color:var(--paper-dim);}
+  .panel.sifthub .panel-head{background:rgba(104,56,181,0.14);color:var(--teal);}
+  .panel-body{background:var(--panel);padding:20px;min-height:220px;display:flex;flex-direction:column;}
+  .waveform{display:flex;align-items:center;gap:2px;height:16px;margin-bottom:14px;}
+  .waveform span{width:2px;background:var(--rule-strong);border-radius:1px;}
+  .panel.sifthub .waveform span{background:rgba(104,56,181,0.55);}
+  .panel-answer{font-size:14px;color:var(--paper-dim);flex:1;}
+  .badge-row{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:7px 10px;border-radius:6px;display:flex;align-items:center;gap:7px;}
+  .badge.risk{background:rgba(168,101,10,0.12);color:var(--amber);}
+  .badge.ok{background:rgba(104,56,181,0.12);color:var(--teal);}
+  .badge .ico{font-size:12px;}
+  @media (max-width:700px){.split{grid-template-columns:1fr;}}
+
+  /* ===== comparison table ===== */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+  th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);text-align:left;padding:0 14px 12px;border-bottom:1px solid var(--rule-strong);}
+  td{padding:14px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--paper-dim);}
+  td.lead{color:var(--paper);font-weight:600;white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:12.5px;}
+  td.win{color:var(--teal);}
+  @media (max-width:700px){
+    table,thead,tbody,th,td,tr{display:block;}
+    th{display:none;}
+    tr{padding:14px 0;border-bottom:1px solid var(--rule);}
+    td{padding:4px 0;border-bottom:none;}
+  }
+
+  /* ===== rollout ===== */
+  .rollout{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;}
+  .rstep{background:var(--ink);padding:22px;}
+  .rstep .wk{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;}
+  .rstep h3{font-size:17px;margin-top:8px;}
+  .rstep p{font-size:13.5px;margin-top:8px;}
+  @media (max-width:700px){.rollout{grid-template-columns:1fr;}}
+
+  /* ===== capability recommendation ===== */
+  .cap{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--rule-strong);border-radius:14px;padding:36px;}
+  .cap .name{font-family:'Newsreader',serif;font-size:26px;color:var(--paper);}
+  .cap .sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;display:block;}
+  .cap-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:28px;}
+  .cap-col .h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:8px;}
+  .cap-col p{font-size:14px;}
+  @media (max-width:700px){.cap-grid{grid-template-columns:1fr;}}
+  .cap-timeline{margin-top:28px;border-top:1px solid var(--rule);padding-top:22px;}
+  .cap-timeline .h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:14px;}
+  .cap-timeline ol{margin:0;padding:0;list-style:none;counter-reset:step;}
+  .cap-timeline li{counter-increment:step;padding:10px 0 10px 34px;position:relative;font-size:14px;color:var(--paper-dim);border-top:1px solid var(--rule);}
+  .cap-timeline li:first-child{border-top:none;}
+  .cap-timeline li::before{content:counter(step);position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:var(--ink);font-family:'IBM Plex Mono',monospace;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:600;}
+  .cap-timeline b{color:var(--paper);}
+
+  /* ===== bulk workflow process strip ===== */
+  .flow{display:flex;gap:0;margin-top:8px;flex-wrap:wrap;}
+  .flow-step{flex:1;min-width:150px;position:relative;padding:18px 16px;border:1px solid var(--rule);background:var(--panel);}
+  .flow-step:not(:last-child){border-right:none;}
+  .flow-step:first-child{border-radius:10px 0 0 10px;}
+  .flow-step:last-child{border-radius:0 10px 10px 0;}
+  .flow-step .n{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--teal);text-transform:uppercase;letter-spacing:0.06em;}
+  .flow-step h3{font-size:14.5px;margin-top:8px;line-height:1.35;}
+  .flow-step p{font-size:12.5px;margin-top:6px;color:var(--muted);}
+  .flow-arrow{display:flex;align-items:center;color:var(--rule-strong);font-size:16px;padding:0 2px;background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  @media (max-width:760px){.flow{flex-direction:column;}.flow-arrow{display:none;}.flow-step{border-right:1px solid var(--rule) !important;border-radius:0 !important;}.flow-step:first-child{border-radius:10px 10px 0 0 !important;}.flow-step:last-child{border-radius:0 0 10px 10px !important;}}
+
+  .doc-tag{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);background:var(--panel-2);border:1px solid var(--rule-strong);border-radius:20px;padding:6px 14px;margin-bottom:20px;}
+  .doc-tag b{color:var(--paper);}
+
+  /* ===== ROI stat block ===== */
+  .roi{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:24px;}
+  .roi-cell{background:var(--ink);padding:20px;}
+  .roi-cell .big{font-family:'Newsreader',serif;font-size:32px;color:var(--teal);line-height:1;}
+  .roi-cell .lbl{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-top:8px;}
+  .roi-cell .src{font-size:11.5px;color:var(--muted);margin-top:6px;}
+  .roi-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;padding:14px 16px;background:var(--panel);border-radius:8px;line-height:1.6;}
+  @media (max-width:700px){.roi{grid-template-columns:1fr;}}
+
+  /* ===== build vs buy ===== */
+  .bvb-quote{font-family:'Newsreader',serif;font-style:italic;font-size:20px;color:var(--paper);border-left:3px solid var(--teal);padding-left:20px;margin:8px 0 28px;}
+  .bvb-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+  .bvb-stat{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:20px;}
+  .bvb-stat .fig{font-family:'Newsreader',serif;font-size:28px;color:var(--paper);}
+  .bvb-stat .fig .vs{color:var(--muted);font-size:16px;}
+  .bvb-stat .fig b{color:var(--teal);}
+  .bvb-stat p{font-size:12.5px;margin-top:8px;color:var(--muted);}
+  .not-hypo{background:var(--panel);border-radius:10px;padding:22px 24px;}
+  .not-hypo .h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:0.07em;color:var(--amber);margin-bottom:12px;}
+  .not-hypo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .not-hypo-grid p{font-size:13.5px;}
+  .not-hypo-grid .who{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper);margin-bottom:4px;}
+  @media (max-width:700px){.bvb-stats{grid-template-columns:1fr;}.not-hypo-grid{grid-template-columns:1fr;}}
+  .caveat{margin-top:24px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--rule);padding-top:20px;}
+  .caveat b{color:var(--paper-dim);}
+
+  footer{padding:40px 0 60px;}
+  footer .close{font-family:'Newsreader',serif;font-size:22px;max-width:600px;line-height:1.4;}
+  footer .meta{margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);}
+
+  @media (max-width:700px){
+    .hero h1{font-size:32px;}
+    .fair-grid{grid-template-columns:1fr;}
+    .cap{padding:24px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:-5px;margin-right:6px;" fill="none">
+        <path d="M8 3L2 7v10l6 4 6-4V7L8 3z" stroke="#6838B5" stroke-width="1.6"/>
+        <path d="M16 7l6 4v6l-6 4-6-4" stroke="#6838B5" stroke-width="1.6" opacity="0.55"/>
+      </svg>
+      <b>SiftHub</b> × Parloa
+    </div>
+    <div class="nav-links">
+      <a href="#now">Why now</a>
+      <a href="#bulk">Bulk RFPs</a>
+      <a href="#demo">Live demo</a>
+      <a href="#buildvsbuy">Build vs. buy</a>
+      <a href="#rollout">Rollout</a>
+      <a href="#invest">Recommendation</a>
+    </div>
+  </div>
+</nav>
+
+<div class="shell">
+
+  <div class="hero">
+    <span class="eyebrow">Prepared for Parloa · Presales & Solutions</span>
+    <h1>"Claude is good enough" — for everything except knowing when it stops being true.</h1>
+    <p class="lede">Your CTO isn't wrong about what Claude can do. He's missing the one thing no prompt library fixes: the moment a source goes stale, a certificate lapses, or a regulation changes, Claude has no way to know — and neither does a shared prompt doc. Closing that one gap is what the rest of this page is about.</p>
+    <div class="to mono">RE: RFP &amp; security questionnaire response, Claude Enterprise vs. Claude + SiftHub</div>
+
+    <div class="clock" id="now">
+      <div class="dot"></div>
+      <div>
+        <span class="label">Why this conversation is time-boxed</span>
+        <p><b>The EU AI Act's Article 50 transparency rule becomes enforceable on August 2, 2026.</b> Every voice agent that interacts with an EU caller will need to disclose it's an AI, and the European Commission's guidance on exactly how has already been revised twice this year. Your SEs are about to field a brand-new category of buyer question, at volume, for the first time — and the source material for answering it is still moving.</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <span class="kicker">Being straight about what Claude already does well</span>
+    <h2 class="sec-title">Here's the actual split — not a sales version of it.</h2>
+    <p class="sec-sub">This isn't a pitch to take Claude away from your team. It's about the specific line between what it handles on its own and where "stops being true" quietly shows up.</p>
+    <div class="fair-grid">
+      <div class="fair-card good">
+        <span class="tag">Where Claude wins outright</span>
+        <ul>
+          <li>Turning a rough set of bullet points into a polished, well-argued paragraph</li>
+          <li>Reasoning through an unusual objection or a one-off internal question in Slack</li>
+          <li>Drafting narrative, tone, and structure — the part your SEs shouldn't want automated away</li>
+        </ul>
+      </div>
+      <div class="fair-card">
+        <span class="tag">Where it runs out of road</span>
+        <ul>
+          <li>It only knows what an SE happens to paste in — it has no memory of your Trust Center, your subprocessor list, or last week's deal calls</li>
+          <li>It can't tell you when a source is stale — it will draft an equally confident answer from a March policy or a July one</li>
+          <li>Nothing it produces is citable in an audit. If Allianz's reviewer asks "where did this answer come from," there's no record</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="kicker">Naming the actual proposal on the table</span>
+    <h2 class="sec-title">"Better prompts and a shared library" is a real plan. It's also one you've already tried once.</h2>
+    <p class="sec-sub">A shared prompt library is, structurally, the exact same thing as the legacy Q&amp;A libraries that RFP teams have been trying to escape for a decade — Loopio, Responsive, and the rest. It just moved the maintenance work from a tagging system into a prompt doc.</p>
+    <div class="reframe">
+      <span class="label">The question a prompt library can't answer</span>
+      <p>Which of these is the current source of truth for a question that touches more than one of them — and who updated it last?</p>
+      <div class="fw-list">
+        <span class="fw-chip">SOC 2 Type I &amp; II</span>
+        <span class="fw-chip">ISO 27001:2022</span>
+        <span class="fw-chip">PCI DSS</span>
+        <span class="fw-chip">HIPAA + BAA chain</span>
+        <span class="fw-chip">GDPR</span>
+        <span class="fw-chip">DORA (ICT third-party risk)</span>
+        <span class="fw-chip">EU AI Act Art. 50</span>
+        <span class="fw-chip">EU Data Act Art. 28</span>
+        <span class="fw-chip">C5:2020 (via cloud vendor)</span>
+      </div>
+      <p style="margin-top:18px;">That's not a hypothetical list — it's close to what's already sitting on your own Trust Center. A prompt is a static instruction. It doesn't know when the European Commission publishes new Article 50 guidance, when a subprocessor's BAA lapses, or when the SOC 2 letter your SE pasted in last month gets superseded. It just keeps producing fluent answers — with no idea any of it has stopped being true.</p>
+    </div>
+  </section>
+
+  <section id="bulk">
+    <span class="kicker">The volume problem, not just the trust problem</span>
+    <h2 class="sec-title">Most weeks, it isn't one question. It's two hundred.</h2>
+    <p class="sec-sub">The single-question moments matter, but the actual bulk of an SE's week is a SIG Lite, a custom 300-question enterprise security review, or a DDQ from an insurer's procurement team. Neither Claude alone nor a prompt library changes what happens to that document.</p>
+    <div class="doc-tag">📄 <b>Incoming:</b> 240-question SIG Lite security assessment — EU insurer, first-time vendor review</div>
+    <div class="flow">
+      <div class="flow-step"><span class="n">01</span><h3>Intake &amp; shred</h3><p>Document is parsed into 240 discrete questions, duplicates and near-duplicates collapsed automatically.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="n">02</span><h3>Auto-fill from live sources</h3><p>80–90% answered directly from Trust Center, past questionnaires, and connected repos — each with a citation attached.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="n">03</span><h3>Flag the gaps</h3><p>Remaining ~10–20% routed to the right SME instead of sitting in one SE's inbox.</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="n">04</span><h3>Review &amp; submit</h3><p>Structured checklist, milestone tracking, native to the Word/Excel format the buyer actually sent.</p></div>
+    </div>
+
+    <div class="roi">
+      <div class="roi-cell">
+        <div class="big">37.3<span style="font-size:16px;">/mo</span></div>
+        <div class="lbl">Avg. security assessments per org, industry-wide</div>
+        <div class="src">Whistic, 2025 Third-Party Risk Management Impact Report</div>
+      </div>
+      <div class="roi-cell">
+        <div class="big">3–5 → 40+</div>
+        <div class="lbl">Typical growth curve for scaling companies</div>
+        <div class="src">Workstreet, 2026</div>
+      </div>
+      <div class="roi-cell">
+        <div class="big">4.8 hrs</div>
+        <div class="lbl">Average hands-on time per assessment</div>
+        <div class="src">Whistic, 2025</div>
+      </div>
+    </div>
+    <p class="roi-note">Illustrative, not Parloa's actual figures: if your volume sits even at the industry average — and a company that tripled its valuation in eight months and is opening offices in three new markets rarely sits at "average" — that's roughly 180 SE-hours a month on questionnaires alone. Cutting even a conservative 40–50% of that back is worth more than a full-time hire, without making one.</p>
+  </section>
+
+  <section id="demo">
+    <span class="kicker">The same question, two ways</span>
+    <h2 class="sec-title">Same SE. Same Claude window. Same buyer question.</h2>
+    <p class="sec-sub">SiftHub doesn't ask your team to leave Claude — it connects to it through SiftHub MCP, which is already built for exactly this. Your SE keeps typing into the interface they already trust. What changes is what's standing behind the answer.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="q1">Article 50 disclosure</button>
+      <button class="tab" data-tab="q2">HIPAA subprocessor chain</button>
+    </div>
+
+    <div class="transcript-wrap active" id="q1">
+      <div class="transcript-q"><span class="who">Buyer question — enterprise security review, EU deployment</span>"Does your voice agent disclose to callers that they're speaking with AI, and how are you handling the EU AI Act's Article 50 requirement ahead of the August deadline?"</div>
+      <div class="split">
+        <div class="panel alone">
+          <div class="panel-head"><span>Claude Enterprise alone</span><span class="mono">no source loaded</span></div>
+          <div class="panel-body">
+            <div class="waveform">
+              <span style="height:40%"></span><span style="height:70%"></span><span style="height:30%"></span><span style="height:90%"></span><span style="height:50%"></span><span style="height:60%"></span><span style="height:20%"></span><span style="height:80%"></span><span style="height:45%"></span><span style="height:65%"></span>
+            </div>
+            <div class="panel-answer">Drafts a fluent, reassuring paragraph on general AI transparency commitments — built from whatever the SE happened to paste in, likely an older deck. It has no way to know the Commission's guidance on Article 50 was revised in the last few months, or whether Parloa's actual disclosure flow has been updated to match.</div>
+            <div class="badge-row">
+              <div class="badge risk"><span class="ico">▲</span>No source attached — can't be cited to the reviewer</div>
+              <div class="badge risk"><span class="ico">▲</span>No freshness check — can't tell you it stopped being true</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel sifthub">
+          <div class="panel-head"><span>Claude + SiftHub MCP</span><span class="mono">grounded</span></div>
+          <div class="panel-body">
+            <div class="waveform">
+              <span style="height:55%"></span><span style="height:75%"></span><span style="height:60%"></span><span style="height:95%"></span><span style="height:70%"></span><span style="height:80%"></span><span style="height:50%"></span><span style="height:90%"></span><span style="height:65%"></span><span style="height:85%"></span>
+            </div>
+            <div class="panel-answer">Same Claude window. SiftHub MCP retrieves the current Article 50 disclosure documentation from your Trust Center and legal repo, confirms it's the version reflecting the latest Commission guidance, and Claude drafts the answer around it — with the source and update date attached.</div>
+            <div class="badge-row">
+              <div class="badge ok"><span class="ico">●</span>Source: Trust Center · Art. 50 disclosure memo · updated this week</div>
+              <div class="badge ok"><span class="ico">●</span>Flagged: regulation enforceable Aug 2, 2026 — 4 weeks out</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transcript-wrap" id="q2">
+      <div class="transcript-q"><span class="who">Buyer question — healthcare payer, due diligence questionnaire</span>"Walk us through your subprocessor chain for PHI. Does every vendor that touches call data carry its own signed BAA?"</div>
+      <div class="split">
+        <div class="panel alone">
+          <div class="panel-head"><span>Claude Enterprise alone</span><span class="mono">no source loaded</span></div>
+          <div class="panel-body">
+            <div class="waveform">
+              <span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:85%"></span><span style="height:45%"></span><span style="height:55%"></span><span style="height:15%"></span><span style="height:75%"></span><span style="height:40%"></span><span style="height:60%"></span>
+            </div>
+            <div class="panel-answer">Without the SE first tracking down every subprocessor's current BAA status and pasting it in, Claude can only offer a general assurance that BAAs are "in place" — exactly the kind of vague answer that stalls a healthcare deal instead of closing it.</div>
+            <div class="badge-row">
+              <div class="badge risk"><span class="ico">▲</span>Generic reassurance, not a verifiable per-vendor answer</div>
+              <div class="badge risk"><span class="ico">▲</span>Relies on the SE remembering the full subprocessor list correctly</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel sifthub">
+          <div class="panel-head"><span>Claude + SiftHub MCP</span><span class="mono">grounded</span></div>
+          <div class="panel-body">
+            <div class="waveform">
+              <span style="height:50%"></span><span style="height:80%"></span><span style="height:65%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:85%"></span><span style="height:55%"></span><span style="height:95%"></span><span style="height:70%"></span><span style="height:80%"></span>
+            </div>
+            <div class="panel-answer">SiftHub pulls the structured subprocessor list from your connected legal/security repo — each vendor, each BAA status, each last-verified date — and Claude assembles it into a clear, per-vendor answer the SE can send with confidence.</div>
+            <div class="badge-row">
+              <div class="badge ok"><span class="ico">●</span>Source: Subprocessor registry · 4 vendors · all BAAs current</div>
+              <div class="badge ok"><span class="ico">●</span>Fully attributable if the reviewer asks for evidence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;font-size:13.5px;color:var(--muted);">A third version of this shows up as you expand into Spain and deepen coverage with EU insurers like the ones already in your customer base — DORA's ICT third-party risk reporting asks a structurally identical question about you as a vendor. Same failure mode, same fix.</p>
+  </section>
+
+  <section id="buildvsbuy">
+    <span class="kicker">The question after the demo</span>
+    <h2 class="sec-title">"We're an AI company. Why wouldn't we just build this?"</h2>
+    <p class="sec-sub">This is the right question to ask, and it deserves a real answer, not a deflection.</p>
+
+    <div class="bvb-stats">
+      <div class="bvb-stat">
+        <div class="fig"><b>67%</b> <span class="vs">vs</span> <b style="color:var(--amber);">33%</b></div>
+        <p>Success rate of enterprise AI deployments built with an experienced vendor versus built entirely in-house, per MIT's widely-cited 2025 "State of AI in Business" research. Vendor-partnered builds succeeded roughly twice as often.</p>
+      </div>
+      <div class="bvb-stat">
+        <div class="fig">Ongoing, <b>not one-time</b></div>
+        <p>Ingestion, permission-syncing across every connected system, citation infrastructure, and — as this deal makes clear — regulatory-change monitoring. None of it ships once. All of it competes for the same engineers who ship your voice-agent roadmap.</p>
+      </div>
+    </div>
+
+    <div class="not-hypo">
+      <div class="h">This isn't hypothetical caution</div>
+      <div class="not-hypo-grid">
+        <p><span class="who">General AI, no governance layer</span>Samsung's 2023 decision to let staff use a general AI chatbot without a governed retrieval layer led to engineers pasting confidential source code into it within weeks — a widely reported incident that pushed Samsung to ban the tool internally. The failure wasn't the model. It was the absence of anything standing between the model and what got typed into it.</p>
+        <p><span class="who">Reactive vs. proactive, industry-wide</span>Secureframe's 2026 benchmark found roughly 70% of organizations still rely on manual questionnaire responses to prove security posture, while only about 20% offer proactive self-serve visibility. Parloa's Trust Center already puts you ahead on the self-serve half. The active-response half is where almost everyone in this category is still stuck.</p>
+      </div>
+    </div>
+
+    <div class="caveat"><b>To be fair to the other side of this:</b> building makes real sense when retrieval and grounding infrastructure <i>is</i> the product you sell. That's not a hypothetical for Parloa either — it's arguably true of your own AI Agent Management Platform for your customers. But your customers pay Parloa for conversational orchestration, not for an internal RFP knowledge layer. Buying the second thing frees your team to keep building the first one.</div>
+  </section>
+
+  <section id="compare">
+    <span class="kicker">Side by side</span>
+    <h2 class="sec-title">What actually changes</h2>
+    <table>
+      <thead><tr><th>Capability</th><th>Claude alone</th><th>Build it in-house</th><th>Claude + SiftHub</th></tr></thead>
+      <tbody>
+        <tr><td class="lead">Where the answer comes from</td><td>Whatever the SE pastes in</td><td>Your own retrieval pipeline, once built</td><td class="win">Live retrieval via SiftHub MCP, available now</td></tr>
+        <tr><td class="lead">Source attribution</td><td>None</td><td>Only if your team builds citation infrastructure</td><td class="win">Every answer carries a citation and date</td></tr>
+        <tr><td class="lead">Freshness across 9+ frameworks</td><td>Only as current as the paste</td><td>Requires dedicated ongoing monitoring</td><td class="win">Flags when a framework changes</td></tr>
+        <tr><td class="lead">Engineering ownership</td><td>None needed</td><td>Permanent — ingestion, permissions, evals, maintenance</td><td class="win">None — SiftHub owns the stack</td></tr>
+        <tr><td class="lead">Time to first value</td><td>Immediate, low ceiling</td><td>Months, per MIT's 33% in-house success rate</td><td class="win">Under 3 weeks</td></tr>
+        <tr><td class="lead">Change required for your SEs</td><td>—</td><td>New internal tool to learn</td><td class="win">None. Same Claude interface, via MCP</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="rollout">
+    <span class="kicker">What week one actually looks like</span>
+    <h2 class="sec-title">Not a platform migration. A connection.</h2>
+    <p class="sec-sub">SiftHub's own numbers across similar rollouts: two integrations typically unlock about half the impact; going live end-to-end takes under three weeks. For Parloa specifically, the highest-leverage starting point is narrow on purpose.</p>
+    <div class="rollout">
+      <div class="rstep">
+        <span class="wk">Week 1</span>
+        <h3>Connect the sources that answer 80% of what SEs get asked</h3>
+        <p>Trust Center, Salesforce, and your security/legal repo. SiftHub MCP goes into the same Claude Enterprise workspace your SEs already use — no new login.</p>
+      </div>
+      <div class="rstep">
+        <span class="wk">Week 2</span>
+        <h3>Tag the fast-moving frameworks</h3>
+        <p>Article 50, DORA, and HIPAA BAA chain get marked as regulatory-sensitive so answers referencing them carry a freshness flag automatically.</p>
+      </div>
+      <div class="rstep">
+        <span class="wk">Week 3</span>
+        <h3>Run it against a live deal</h3>
+        <p>Point it at your next EU or healthcare-payer security questionnaire and compare turnaround and citation quality directly against the current process.</p>
+      </div>
+    </div>
+    <div class="reframe" style="margin-top:24px;border-left-color:var(--teal);">
+      <span class="label" style="color:var(--teal);">What we're proposing next</span>
+      <p>Pick one live SIG, DDQ, or security review already in your pipeline. We run it two ways in parallel for two weeks — your current process, and Claude + SiftHub via MCP — and compare turnaround time and citation quality side by side. No commitment beyond the two weeks, and no change to how your SEs work in the meantime.</p>
+    </div>
+  </section>
+
+  <section id="invest">
+    <span class="kicker">Section 2 — the one thing worth building next</span>
+    <h2 class="sec-title">If we build one thing to make this specific deal easier to close, it's this.</h2>
+    <div class="cap">
+      <div class="name">Regulatory Freshness Radar</div>
+      <span class="sub">An extension of the RFP Agent's existing "golden answer" and freshness-timestamp system</span>
+      <div class="cap-grid">
+        <div class="cap-col">
+          <div class="h">The problem</div>
+          <p>Every RFP tool, including SiftHub today, tracks content staleness by calendar time. Nothing tracks staleness caused by the <i>regulation itself</i> changing. Article 50 guidance has already been revised twice in 2026 ahead of its August 2 deadline. A perfectly "fresh" answer written in March has already stopped being true by July — and no current system would know it.</p>
+        </div>
+        <div class="cap-col">
+          <div class="h">Who it serves</div>
+          <p>Presales/SE teams at any SiftHub customer selling AI into regulated industries — Parloa is close to the sharpest possible version of this buyer. Secondarily, the legal/GRC team that owns the golden answer for each framework and currently has no signal that their own content just went stale.</p>
+        </div>
+        <div class="cap-col">
+          <div class="h">Why Parloa is the right first design partner</div>
+          <p>Parloa already tracks nine-plus overlapping frameworks across geos (Germany, Spain, US) and verticals (insurance, healthcare, finance). If Regulatory Freshness Radar works for Parloa's presales team, it works for nearly anyone selling AI into a regulated buyer.</p>
+        </div>
+      </div>
+      <div class="cap-timeline">
+        <div class="h">Scoping a v1</div>
+        <ol>
+          <li><b>Tag existing answers by regulatory framework</b> — start with the ones already live in Parloa's Trust Center: Article 50, DORA, HIPAA, GDPR, PCI DSS.</li>
+          <li><b>Monitor a small, curated set of regulatory-tracking sources</b> for each tagged framework — the EU AI Office, national regulators, and legal-tracker feeds already exist; the new work is routing changes to the right tagged content.</li>
+          <li><b>On a detected change, auto-flag every answer tagged to that framework</b> as a freshness risk, push a review task to the content owner, and surface a warning banner to any SE about to reuse it — the same UX SiftHub already uses for "no answer found," extended to "answer may be outdated."</li>
+          <li><b>Ship it as a SiftHub MCP capability first</b>, so it shows up inside Claude the same way the rest of this pitch does — no new surface for SEs to learn.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="close">The ask isn't to trust SiftHub instead of Claude. It's to give Claude a way to know when something has stopped being true — before an SE has already sent the answer, not after. Your own Series D announcement committed to reliability and responsible AI as a named promise to your customers. SiftHub's whole design principle — return no answer rather than a wrong one — is that same commitment, applied to the moment your SEs are speaking for you.</p>
+    <div class="meta">PREPARED FOR PARLOA · PRESALES &amp; SOLUTIONS ENGINEERING · SIFTHUB SOLUTIONS TEAM</div>
+  </footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.transcript-wrap').forEach(function(w){ w.classList.remove('active'); });
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
